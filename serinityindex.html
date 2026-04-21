@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity Family Dentistry | Best Dental Care in Guwahati</title>
+    <meta name="description" content="Serenity Family Dentistry - 5.0★ rated dental clinic in Bharalumukh, Guwahati. Led by Dr. Shahanawaz Ahmed. Root Canal, Dental Implants, Clear Aligners & more. Call 7838001589.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        serenity: {
+                            50: '#f0f9f9',
+                            100: '#d5f0f0',
+                            200: '#abe0e0',
+                            300: '#7ccccc',
+                            400: '#4db3b3',
+                            500: '#2d9d9d',
+                            600: '#1a7a7a',
+                            700: '#155e5e',
+                            800: '#134b4b',
+                            900: '#113d3d',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c5a028',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            overflow-x: hidden;
+            background: #fafafa;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateX(0deg); }
+            50% { transform: translateY(-20px) rotateX(2deg); }
+        }
+        
+        @keyframes float-delayed {
+            0%, 100% { transform: translateY(0px) rotateY(0deg); }
+            50% { transform: translateY(-15px) rotateY(3deg); }
+        }
+        
+        .float-3d {
+            animation: float 6s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+        
+        .float-3d-delayed {
+            animation: float-delayed 7s ease-in-out infinite;
+            animation-delay: 1s;
+            transform-style: preserve-3d;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .glass-dark {
+            background: rgba(19, 75, 75, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #2d9d9d 0%, #1a7a7a 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d9d9d;
+            border-radius: 5px;
+        }
+        
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        .card-3d:hover {
+            transform: rotateY(5deg) rotateX(5deg) translateZ(20px);
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes blob {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+        .blob {
+            animation: blob 8s ease-in-out infinite;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: #2d9d9d;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        #particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(45, 157, 157, 0.4); }
+            50% { box-shadow: 0 0 20px 10px rgba(45, 157, 157, 0.1); }
+        }
+        .pulse-glow {
+            animation: pulse-glow 3s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 top-0">
+        <div class="glass shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                        <div class="w-10 h-10 bg-gradient-to-br from-serenity-500 to-serenity-700 rounded-full flex items-center justify-center text-white text-xl shadow-lg">
+                            <i class="fas fa-tooth"></i>
+                        </div>
+                        <div>
+                            <h1 class="font-serif text-xl font-bold text-serenity-800 leading-tight">Serenity</h1>
+                            <p class="text-xs text-serenity-600 tracking-widest uppercase">Family Dentistry</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#home" class="nav-link text-gray-700 hover:text-serenity-600 font-medium transition">Home</a>
+                        <a href="#about" class="nav-link text-gray-700 hover:text-serenity-600 font-medium transition">About</a>
+                        <a href="#services" class="nav-link text-gray-700 hover:text-serenity-600 font-medium transition">Services</a>
+                        <a href="#reviews" class="nav-link text-gray-700 hover:text-serenity-600 font-medium transition">Reviews</a>
+                        <a href="#contact" class="nav-link text-gray-700 hover:text-serenity-600 font-medium transition">Contact</a>
+                        <a href="tel:7838001589" class="bg-gradient-to-r from-serenity-600 to-serenity-500 text-white px-6 py-2.5 rounded-full font-medium hover:shadow-lg hover:scale-105 transition transform flex items-center gap-2">
+                            <i class="fas fa-phone-alt text-sm"></i>
+                            Book Now
+                        </a>
+                    </div>
+                    
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden flex items-center">
+                        <button id="mobile-menu-btn" class="text-gray-700 hover:text-serenity-600 focus:outline-none p-2">
+                            <i class="fas fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-80 bg-white shadow-2xl z-50 md:hidden">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-serenity-500 to-serenity-700 rounded-full flex items-center justify-center text-white">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <span class="font-serif font-bold text-lg text-serenity-800">Serenity</span>
+                </div>
+                <button id="close-menu" class="text-gray-500 hover:text-serenity-600">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <a href="#home" class="block py-3 px-4 rounded-lg hover:bg-serenity-50 text-gray-700 font-medium transition mobile-link">Home</a>
+                <a href="#about" class="block py-3 px-4 rounded-lg hover:bg-serenity-50 text-gray-700 font-medium transition mobile-link">About Us</a>
+                <a href="#services" class="block py-3 px-4 rounded-lg hover:bg-serenity-50 text-gray-700 font-medium transition mobile-link">Services</a>
+                <a href="#reviews" class="block py-3 px-4 rounded-lg hover:bg-serenity-50 text-gray-700 font-medium transition mobile-link">Reviews</a>
+                <a href="#contact" class="block py-3 px-4 rounded-lg hover:bg-serenity-50 text-gray-700 font-medium transition mobile-link">Contact</a>
+                <div class="pt-4 border-t border-gray-100">
+                    <a href="tel:7838001589" class="flex items-center justify-center gap-2 w-full bg-serenity-600 text-white py-3 rounded-full font-medium">
+                        <i class="fas fa-phone-alt"></i>
+                        Call: 7838001589
+                    </a>
+                </div>
+                <div class="pt-2">
+                    <a href="https://maps.app.goo.gl/faW8aUC5oxaX3KA37" target="_blank" class="flex items-center justify-center gap-2 w-full border-2 border-serenity-600 text-serenity-600 py-3 rounded-full font-medium">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Get Directions
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-serenity-50 via-white to-serenity-100">
+        <canvas id="particles"></canvas>
+        
+        <!-- Decorative Blobs -->
+        <div class="absolute top-20 right-0 w-96 h-96 bg-serenity-200/30 blob blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-gold-400/10 blob blur-3xl" style="animation-delay: -2s;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="space-y-8 hero-content">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-serenity-100 text-serenity-700 text-sm font-medium">
+                        <span class="w-2 h-2 bg-serenity-500 rounded-full animate-pulse"></span>
+                        5.0★ Rated Dental Clinic in Guwahati
+                    </div>
+                    
+                    <h1 class="font-serif text-5xl md:text-7xl font-bold leading-tight text-gray-900">
+                        Your Smile <br>
+                        <span class="text-gradient">Deserves Serenity</span>
+                    </h1>
+                    
+                    <p class="text-lg md:text-xl text-gray-600 leading-relaxed max-w-lg">
+                        Experience gentle, family-focused dental care with Dr. Shahanawaz Ahmed. 
+                        From root canals to smile makeovers, we bring world-class dentistry to Bharalumukh.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="tel:7838001589" class="group relative px-8 py-4 bg-gradient-to-r from-serenity-600 to-serenity-500 text-white rounded-full font-semibold shadow-xl hover:shadow-2xl hover:scale-105 transition transform overflow-hidden">
+                            <span class="relative z-10 flex items-center gap-2">
+                                <i class="fas fa-calendar-check"></i>
+                                Book Appointment
+                            </span>
+                            <div class="absolute inset-0 shimmer"></div>
+                        </a>
+                        <a href="#services" class="px-8 py-4 border-2 border-serenity-600 text-serenity-700 rounded-full font-semibold hover:bg-serenity-50 transition flex items-center gap-2">
+                            <i class="fas fa-play-circle"></i>
+                            Our Services
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center gap-6 pt-4">
+                        <div class="flex -space-x-3">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face" class="w-12 h-12 rounded-full border-3 border-white object-cover" alt="Patient">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" class="w-12 h-12 rounded-full border-3 border-white object-cover" alt="Patient">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" class="w-12 h-12 rounded-full border-3 border-white object-cover" alt="Patient">
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-900">165+ Google Reviews</p>
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 3D Image Composition -->
+                <div class="relative lg:h-[600px] flex items-center justify-center hero-image">
+                    <div class="relative w-full max-w-lg">
+                        <!-- Main Image -->
+                        <div class="float-3d relative z-20 rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=500&fit=crop" 
+                                 alt="Modern Dental Clinic Interior" 
+                                 class="w-full h-[400px] object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-serenity-900/40 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <p class="font-serif text-lg">State-of-the-Art Facility</p>
+                                <p class="text-sm opacity-90">Bharalumukh, Guwahati</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Card 1 -->
+                        <div class="float-3d-delayed absolute -top-8 -right-8 z-30 glass-dark rounded-2xl p-4 text-white shadow-xl max-w-[180px]">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-10 h-10 rounded-full bg-serenity-500 flex items-center justify-center">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm">Dr. Shahanawaz</p>
+                                    <p class="text-xs opacity-80">Dental Surgeon</p>
+                                </div>
+                            </div>
+                            <p class="text-xs opacity-90 leading-relaxed">10+ Years Experience</p>
+                        </div>
+                        
+                        <!-- Floating Card 2 -->
+                        <div class="float-3d absolute -bottom-6 -left-6 z-30 glass rounded-2xl p-4 shadow-xl max-w-[200px]">
+                            <div class="flex items-center gap-2 text-serenity-600 mb-1">
+                                <i class="fas fa-clock"></i>
+                                <span class="font-bold text-sm">Open Today</span>
+                            </div>
+                            <p class="text-xs text-gray-600">9:00 AM - 8:00 PM</p>
+                            <div class="mt-2 flex items-center gap-1 text-green-500 text-xs font-medium">
+                                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                                Accepting Walk-ins
+                            </div>
+                        </div>
+                        
+                        <!-- Decorative Ring -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] border-2 border-serenity-200/50 rounded-full animate-[spin_20s_linear_infinite]"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-serenity-400 hover:text-serenity-600 transition">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="relative z-20 -mt-16 px-4">
+        <div class="max-w-5xl mx-auto glass rounded-3xl shadow-xl p-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="stat-item">
+                <p class="text-3xl md:text-4xl font-bold text-serenity-600 counter" data-target="165">0</p>
+                <p class="text-sm text-gray-600 mt-1">Google Reviews</p>
+            </div>
+            <div class="stat-item">
+                <p class="text-3xl md:text-4xl font-bold text-serenity-600 counter" data-target="10">0</p>
+                <p class="text-sm text-gray-600 mt-1">Years Experience</p>
+            </div>
+            <div class="stat-item">
+                <p class="text-3xl md:text-4xl font-bold text-serenity-600">5.0</p>
+                <div class="flex justify-center text-yellow-400 text-xs mt-1">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+            </div>
+            <div class="stat-item">
+                <p class="text-3xl md:text-4xl font-bold text-serenity-600 counter" data-target="5000">0</p>
+                <p class="text-sm text-gray-600 mt-1">Happy Patients</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-serenity-50 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative about-image">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=500&fit=crop" 
+                             alt="Family Dental Care" 
+                             class="w-full h-[500px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-serenity-900/20 to-transparent"></div>
+                    </div>
+                    
+                    <!-- Experience Badge -->
+                    <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-xl p-6 border border-serenity-100">
+                        <div class="text-center">
+                            <p class="text-4xl font-bold text-serenity-600">10+</p>
+                            <p class="text-sm text-gray-600 font-medium">Years of<br>Excellence</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative -->
+                    <div class="absolute -z-10 -top-4 -left-4 w-full h-full border-2 border-serenity-200 rounded-3xl"></div>
+                </div>
+                
+                <div class="space-y-6 about-content">
+                    <div class="inline-block px-4 py-1 rounded-full bg-serenity-100 text-serenity-700 text-sm font-semibold tracking-wide uppercase">
+                        About Our Practice
+                    </div>
+                    
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+                        Where Modern Dentistry<br>
+                        <span class="text-serenity-600">Meets Compassionate Care</span>
+                    </h2>
+                    
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Located in the heart of Bharalumukh, Guwahati, Serenity Family Dentistry is led by 
+                        <strong>Dr. Shahanawaz Ahmed</strong>, a highly experienced Consultant Dental Surgeon. 
+                        We believe everyone deserves a healthy, beautiful smile in a comfortable, anxiety-free environment.
+                    </p>
+                    
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-serenity-50 transition group">
+                            <div class="w-12 h-12 rounded-xl bg-serenity-100 text-serenity-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Patient-First Philosophy</h3>
+                                <p class="text-gray-600 text-sm">Gentle care that puts your comfort and wellbeing above everything else.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-serenity-50 transition group">
+                            <div class="w-12 h-12 rounded-xl bg-serenity-100 text-serenity-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Advanced Technology</h3>
+                                <p class="text-gray-600 text-sm">Latest dental equipment for precise diagnostics and painless treatments.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-serenity-50 transition group">
+                            <div class="w-12 h-12 rounded-xl bg-serenity-100 text-serenity-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Family Friendly</h3>
+                                <p class="text-gray-600 text-sm">From toddlers to grandparents, we care for smiles of all ages.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="inline-flex items-center gap-2 text-serenity-600 font-semibold hover:gap-4 transition-all">
+                        Meet Our Team <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-gradient-to-b from-serenity-50 to-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-block px-4 py-1 rounded-full bg-serenity-100 text-serenity-700 text-sm font-semibold tracking-wide uppercase mb-4">
+                    Our Services
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    Comprehensive Dental<br>Solutions
+                </h2>
+                <p class="text-gray-600 text-lg">
+                    From routine checkups to advanced cosmetic procedures, we offer a full spectrum 
+                    of dental services under one roof.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="card-3d group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-serenity-100 rounded-full -mr-16 -mt-16 transition group-hover:scale-150"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-serenity-500 to-serenity-600 text-white flex items-center justify-center text-2xl mb-6 shadow-lg pulse-glow">
+                            <i class="fas fa-tooth"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Root Canal Treatment</h3>
+                        <p class="text-gray-600 mb-4">Pain-free root canal therapy using advanced techniques to save your natural tooth and eliminate infection.</p>
+                        <a href="tel:7838001589" class="text-serenity-600 font-semibold text-sm flex items-center gap-2 group-hover:gap-3 transition">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="card-3d group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-serenity-100 rounded-full -mr-16 -mt-16 transition group-hover:scale-150"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-serenity-500 to-serenity-600 text-white flex items-center justify-center text-2xl mb-6 shadow-lg pulse-glow">
+                            <i class="fas fa-teeth"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Dental Implants</h3>
+                        <p class="text-gray-600 mb-4">Permanent tooth replacement solutions that look, feel, and function like natural teeth. Restore your smile confidence.</p>
+                        <a href="tel:7838001589" class="text-serenity-600 font-semibold text-sm flex items-center gap-2 group-hover:gap-3 transition">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="card-3d group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-serenity-100 rounded-full -mr-16 -mt-16 transition group-hover:scale-150"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-serenity-500 to-serenity-600 text-white flex items-center justify-center text-2xl mb-6 shadow-lg pulse-glow">
+                            <i class="fas fa-align-center"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Clear Aligners</h3>
+                        <p class="text-gray-600 mb-4">Invisible orthodontic treatment for straighter teeth without metal braces. Comfortable and removable.</p>
+                        <a href="tel:7838001589" class="text-serenity-600 font-semibold text-sm flex items-center gap-2 group-hover:gap-3 transition">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 4 -->
+                <div class="card-3d group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-serenity-100 rounded-full -mr-16 -mt-16 transition group-hover:scale-150"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-serenity-500 to-serenity-600 text-white flex items-center justify-center text-2xl mb-6 shadow-lg pulse-glow">
+                            <i class="fas fa-sparkles"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Cosmetic Dentistry</h3>
+                        <p class="text-gray-600 mb-4">Teeth whitening, veneers, and smile makeovers to give you the radiant smile you've always wanted.</p>
+                        <a href="tel:7838001589" class="text-serenity-600 font-semibold text-sm flex items-center gap-2 group-hover:gap-3 transition">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 5 -->
+                <div class="card-3d group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-serenity-100 rounded-full -mr-16 -mt-16 transition group-hover:scale-150"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-serenity-500 to-serenity-600 text-white flex items-center justify-center text-2xl mb-6 shadow-lg pulse-glow">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Pediatric Dentistry</h3>
+                        <p class="text-gray-600 mb-4">Specialized gentle care for children in a fun, friendly environment that makes dental visits enjoyable.</p>
+                        <a href="tel:7838001589" class="text-serenity-600 font-semibold text-sm flex items-center gap-2 group-hover:gap-3 transition">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 6 -->
+                <div class="card-3d group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-serenity-100 rounded-full -mr-16 -mt-16 transition group-hover:scale-150"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-serenity-500 to-serenity-600 text-white flex items-center justify-center text-2xl mb-6 shadow-lg pulse-glow">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">General Dentistry</h3>
+                        <p class="text-gray-600 mb-4">Routine checkups, cleanings, fillings, and extractions. Preventive care to maintain optimal oral health.</p>
+                        <a href="tel:7838001589" class="text-serenity-600 font-semibold text-sm flex items-center gap-2 group-hover:gap-3 transition">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-dark rounded-[3rem] p-8 md:p-16 text-white relative overflow-hidden">
+                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                <div class="absolute top-0 right-0 w-96 h-96 bg-serenity-500/20 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">
+                            Why Families Choose<br>Serenity
+                        </h2>
+                        <p class="text-serenity-100 text-lg mb-8 leading-relaxed">
+                            We combine clinical excellence with a warm, welcoming atmosphere. Our patients aren't just numbers— 
+                            they're family. Experience the difference of personalized, compassionate dental care.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-serenity-300">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span class="font-medium">Sterilization & Hygiene Protocols</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-serenity-300">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span class="font-medium">Painless Treatment Techniques</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-serenity-300">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span class="font-medium">Affordable Treatment Plans</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-serenity-300">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span class="font-medium">Emergency Dental Services</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&h=400&fit=crop" 
+                             alt="Modern Dental Equipment" 
+                             class="rounded-3xl shadow-2xl w-full h-[400px] object-cover">
+                        <div class="absolute -bottom-6 -left-6 bg-white text-gray-900 rounded-2xl p-6 shadow-xl max-w-[200px]">
+                            <div class="flex items-center gap-2 text-yellow-500 mb-2">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="font-bold text-sm">"Best dental experience ever! Dr. Shahanawaz is gentle and professional."</p>
+                            <p class="text-xs text-gray-500 mt-2">- Verified Patient</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 bg-serenity-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-block px-4 py-1 rounded-full bg-white text-serenity-700 text-sm font-semibold tracking-wide uppercase mb-4 shadow-sm">
+                    Testimonials
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    What Our Patients Say
+                </h2>
+                <div class="flex justify-center items-center gap-2 text-yellow-400 text-2xl mb-2">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span class="text-gray-700 text-lg font-bold ml-2">5.0 out of 5</span>
+                </div>
+                <p class="text-gray-600">Based on 165+ Google Reviews</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition hover:-translate-y-2">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">"Excellent experience! The staff was friendly, the office was clean, and Dr. Shahanawaz Ahmed was gentle, professional, and made me feel completely at ease."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-serenity-100 flex items-center justify-center text-serenity-600 font-bold">R</div>
+                        <div>
+                            <p class="font-bold text-gray-900 text-sm">Rahul K.</p>
+                            <p class="text-xs text-gray-500">Root Canal Treatment</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition hover:-translate-y-2">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">"Friendly and professional staff. Dr. Shahnawaz is approachable and explains everything clearly. My entire family comes here now. Highly recommended!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-serenity-100 flex items-center justify-center text-serenity-600 font-bold">P</div>
+                        <div>
+                            <p class="font-bold text-gray-900 text-sm">Priya M.</p>
+                            <p class="text-xs text-gray-500">Regular Checkup</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition hover:-translate-y-2">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">"Got my dental implants done here. The procedure was smooth and the results are amazing. The clinic uses modern equipment and maintains high hygiene standards."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-serenity-100 flex items-center justify-center text-serenity-600 font-bold">A</div>
+                        <div>
+                            <p class="font-bold text-gray-900 text-sm">Ankit S.</p>
+                            <p class="text-xs text-gray-500">Dental Implants</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://maps.app.goo.gl/faW8aUC5oxaX3KA37" target="_blank" class="inline-flex items-center gap-2 text-serenity-600 font-semibold hover:gap-4 transition-all">
+                    Read More Reviews on Google <i class="fab fa-google"></i> <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-serenity-50"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <div class="inline-block px-4 py-1 rounded-full bg-serenity-100 text-serenity-700 text-sm font-semibold tracking-wide uppercase mb-4">
+                        Visit Us
+                    </div>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                        Ready for Your<br>Best Smile?
+                    </h2>
+                    <p class="text-gray-600 text-lg mb-8">
+                        Book your appointment today and experience premium dental care in the heart of Guwahati.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white shadow-md border border-gray-100">
+                            <div class="w-14 h-14 rounded-xl bg-serenity-100 text-serenity-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Location</h3>
+                                <p class="text-gray-600">1st Floor, Sharma & Kalita Associates Building, Assam Trunk Road, Bharalumukh, Guwahati - 781009</p>
+                                <a href="https://maps.app.goo.gl/faW8aUC5oxaX3KA37" target="_blank" class="text-serenity-600 text-sm font-medium mt-2 inline-flex items-center gap-1 hover:gap-2 transition">
+                                    Get Directions <i class="fas fa-external-link-alt text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white shadow-md border border-gray-100">
+                            <div class="w-14 h-14 rounded-xl bg-serenity-100 text-serenity-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Phone</h3>
+                                <p class="text-gray-600 mb-1">Call or WhatsApp us anytime</p>
+                                <a href="tel:7838001589" class="text-2xl font-bold text-serenity-600 hover:text-serenity-700 transition">78380 01589</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white shadow-md border border-gray-100">
+                            <div class="w-14 h-14 rounded-xl bg-serenity-100 text-serenity-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Working Hours</h3>
+                                <div class="space-y-1 text-gray-600">
+                                    <div class="flex justify-between max-w-[250px]">
+                                        <span>Mon - Sat</span>
+                                        <span class="font-medium">9:00 AM - 8:00 PM</span>
+                                    </div>
+                                    <div class="flex justify-between max-w-[250px]">
+                                        <span>Sunday</span>
+                                        <span class="font-medium text-serenity-600">By Appointment</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 mt-8">
+                        <a href="#" class="w-12 h-12 rounded-full bg-serenity-600 text-white flex items-center justify-center hover:bg-serenity-700 transition hover:scale-110">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 text-white flex items-center justify-center hover:scale-110 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-green-500 text-white flex items-center justify-center hover:bg-green-600 transition hover:scale-110">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-6">Book an Appointment</h3>
+                        <form class="space-y-4" onsubmit="event.preventDefault(); alert('Thank you! We will call you shortly to confirm your appointment.');">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                                    <input type="text" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-serenity-500 focus:ring-2 focus:ring-serenity-200 outline-none transition" placeholder="John">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                                    <input type="text" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-serenity-500 focus:ring-2 focus:ring-serenity-200 outline-none transition" placeholder="Doe">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                <input type="tel" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-serenity-500 focus:ring-2 focus:ring-serenity-200 outline-none transition" placeholder="+91 98765 43210">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Service Needed</label>
+                                <select class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-serenity-500 focus:ring-2 focus:ring-serenity-200 outline-none transition">
+                                    <option>Select a service...</option>
+                                    <option>Root Canal Treatment</option>
+                                    <option>Dental Implants</option>
+                                    <option>Clear Aligners</option>
+                                    <option>Teeth Whitening</option>
+                                    <option>General Checkup</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Date</label>
+                                <input type="date" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-serenity-500 focus:ring-2 focus:ring-serenity-200 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Message (Optional)</label>
+                                <textarea rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-serenity-500 focus:ring-2 focus:ring-serenity-200 outline-none transition" placeholder="Tell us about your dental concerns..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 bg-gradient-to-r from-serenity-600 to-serenity-500 text-white rounded-xl font-bold text-lg shadow-lg hover:shadow-xl hover:scale-[1.02] transition transform">
+                                Request Appointment
+                            </button>
+                            <p class="text-center text-xs text-gray-500">We will call you within 24 hours to confirm your slot.</p>
+                        </form>
+                    </div>
+                    
+                    <!-- Map Embed -->
+                    <div class="mt-6 rounded-3xl overflow-hidden shadow-xl border-4 border-white h-[250px]">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.0!2d91.73!3d26.18!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDEwJzQ4LjAiTiA5McKwNDMnNDguMCJF!5e0!3m2!1sen!2sin!4v1" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-serenity-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-serenity-400 to-serenity-600 rounded-full flex items-center justify-center text-white text-2xl">
+                            <i class="fas fa-tooth"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold">Serenity Family Dentistry</h3>
+                            <p class="text-serenity-300 text-sm">Your Smile, Our Priority</p>
+                        </div>
+                    </div>
+                    <p class="text-serenity-200 leading-relaxed max-w-md mb-6">
+                        Leading dental clinic in Bharalumukh, Guwahati offering comprehensive dental care with 
+                        advanced technology and compassionate service. Led by Dr. Shahanawaz Ahmed.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://www.justdial.com/Guwahati/Serenity-Family-Dentistry-Opposite-Axis-Bank-Bharalumukh/9999PX361-X361-220510214311-Y2U6_BZDET" target="_blank" class="text-serenity-300 hover:text-white transition">
+                            <i class="fas fa-external-link-alt mr-1"></i> Justdial
+                        </a>
+                        <a href="https://maps.app.goo.gl/faW8aUC5oxaX3KA37" target="_blank" class="text-serenity-300 hover:text-white transition">
+                            <i class="fab fa-google mr-1"></i> Google Maps
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-serenity-200">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#services" class="hover:text-white transition">Services</a></li>
+                        <li><a href="#reviews" class="hover:text-white transition">Reviews</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Services</h4>
+                    <ul class="space-y-3 text-serenity-200">
+                        <li><a href="tel:7838001589" class="hover:text-white transition">Root Canal</a></li>
+                        <li><a href="tel:7838001589" class="hover:text-white transition">Dental Implants</a></li>
+                        <li><a href="tel:7838001589" class="hover:text-white transition">Clear Aligners</a></li>
+                        <li><a href="tel:7838001589" class="hover:text-white transition">Cosmetic Dentistry</a></li>
+                        <li><a href="tel:7838001589" class="hover:text-white transition">General Dentistry</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-serenity-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-serenity-300 text-sm"> 2026 Serenity Family Dentistry. All rights reserved.</p>
+                <div class="flex items-center gap-2 text-serenity-300 text-sm">
+                    <i class="fas fa-phone-alt"></i>
+                    <a href="tel:7838001589" class="hover:text-white transition">+91 78380 01589</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <a href="https://maps.app.goo.gl/faW8aUC5oxaX3KA37" target="_blank" class="w-14 h-14 bg-white text-red-500 rounded-full shadow-lg flex items-center justify-center text-xl hover:scale-110 transition border border-gray-100" title="Get Directions">
+            <i class="fas fa-map-marker-alt"></i>
+        </a>
+        <a href="tel:7838001589" class="w-14 h-14 bg-gradient-to-r from-serenity-600 to-serenity-500 text-white rounded-full shadow-lg flex items-center justify-center text-xl hover:scale-110 transition animate-bounce" title="Call Now">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+    </div>
+
+    <script>
+        // Register GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('overlay');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        
+        function toggleMenu() {
+            mobileMenu.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+            document.body.classList.toggle('overflow-hidden');
+        }
+        
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+        
+        // Hero Animations
+        gsap.from('.hero-content > *', {
+            y: 60,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: 'power3.out'
+        });
+        
+        gsap.from('.hero-image', {
+            x: 100,
+            opacity: 0,
+            duration: 1.2,
+            delay: 0.5,
+            ease: 'power3.out'
+        });
+        
+        // Stats Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            gsap.to(counter, {
+                innerHTML: target,
+                duration: 2,
+                snap: { innerHTML: 1 },
+                scrollTrigger: {
+                    trigger: counter,
+                    start: 'top 85%',
+                    once: true
+                },
+                onUpdate: function() {
+                    counter.innerHTML = Math.ceil(this.targets()[0].innerHTML) + (target > 1000 ? '+' : '+');
+                }
+            });
+        });
+        
+        // About Section Animation
+        gsap.from('.about-image', {
+            x: -80,
+            opacity: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: '#about',
+                start: 'top 70%',
+            }
+        });
+        
+        gsap.from('.about-content > *', {
+            y: 40,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.15,
+            scrollTrigger: {
+                trigger: '#about',
+                start: 'top 70%',
+            }
+        });
+        
+        // Service Cards Animation
+        gsap.from('.card-3d', {
+            y: 60,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            scrollTrigger: {
+                trigger: '#services',
+                start: 'top 70%',
+            }
+        });
+        
+        // Reviews Animation
+        gsap.from('#reviews .bg-white', {
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.15,
+            scrollTrigger: {
+                trigger: '#reviews',
+                start: 'top 75%',
+            }
+        });
+        
+        // Particle System
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(45, 157, 157, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
